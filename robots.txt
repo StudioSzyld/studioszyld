@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://studioszyld.eu/sitemap.xml
