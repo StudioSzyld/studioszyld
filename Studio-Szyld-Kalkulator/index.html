@@ -1,0 +1,161 @@
+<!doctype html><html lang="pl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Szyld — Strony internetowe i interaktywne projekty 3D</title>
+<meta name="description" content="Projektuję i wdrażam strony dla firm z całej Polski. Zobacz projekty Studio Szyld i zamów bezpłatny projekt przed podjęciem decyzji.">
+<meta name="theme-color" content="#f5f5f2"><link rel="icon" href="assets/sign.svg">
+<link rel="preload" href="assets/0.webp" as="image"><link rel="preload" as="font" href="assets/inter-latin-standard-normal.woff2" crossorigin>
+<link rel="stylesheet" href="studio.css">
+<script defer src="form.js"></script><script defer src="art.js"></script><script defer src="studio.js"></script>
+<style>
+nav{white-space:nowrap;gap:2.1vw}
+#wycena{border-top:1px solid var(--line);padding-block:5vw}
+#wycena h2{font-size:clamp(50px,6vw,116px);margin-bottom:3vw}
+.qgrid{display:grid;grid-template-columns:1.35fr 1fr;gap:6vw;align-items:start}
+.qline,.extras label,.qcount,.qitem{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.qline,.qline h3{font-size:clamp(18px,1.52vw,28px);font-weight:650;letter-spacing:-.05em}
+#qreset{font-size:14px;letter-spacing:-.02em;text-decoration:underline;text-underline-offset:4px;padding:8px}
+.qchoices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0 25px}
+.qchoices button{padding:18px 12px;border:1px solid #bbb;border-radius:14px;text-align:left;font-weight:650;line-height:1.3}
+.qchoices [aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.qchoices button:hover,.qcount button:hover{border-color:var(--orange)}
+#wycena small{display:block;font-size:13px;font-weight:480;letter-spacing:-.015em;opacity:.78;margin-top:4px}
+.qcount button{border:1px solid #aaa;width:43px;height:43px;border-radius:50%;font-size:24px}
+.qcount button:disabled{opacity:.3;cursor:default}
+.qcount output{min-width:30px;text-align:center}
+.extras{margin-top:22px}
+.extras label{padding:17px 0;border-top:1px solid var(--line);cursor:pointer}
+.extras span{flex:1}.extras b{font-size:14px;white-space:nowrap;font-weight:600}
+.extras input{width:21px;height:21px;accent-color:var(--ink);margin:0;cursor:pointer}
+.receipt{position:relative;overflow:hidden;background:#151515;color:white;padding:clamp(25px,3vw,60px);border-radius:24px}
+.receipt img{position:absolute;width:37%;right:-10%;top:-6%;transform:rotate(32deg);pointer-events:none}
+#qprice{font-size:clamp(50px,5vw,110px);font-weight:740;letter-spacing:-.08em;line-height:1.03;margin:25px 0 10px;position:relative}
+#qmonthly{font-size:15px;color:#ff8259}
+#qitems{margin:25px 0 20px;border-top:1px solid #ffffff50;padding-top:13px}
+.qitem{font-size:15px;padding:4px 0}.qitem b{white-space:nowrap;font-weight:550}
+#qnote{font-size:14px;color:#ccc;line-height:1.55;max-width:49ch}
+#qsend{margin:24px 0 7px;justify-content:center;width:100%}
+#qsend:hover{background:#ff723c;color:#111}
+.receipt small{text-align:center}
+@media(max-width:1000px){.qgrid{gap:25px;grid-template-columns:1.2fr 1fr}.qchoices button{font-size:14px;padding:12px 8px}nav{font-size:14px}}
+@media(max-width:800px){nav.open{flex-wrap:wrap;gap:16px}#wycena{padding-block:44px}#wycena h2{margin-bottom:28px}.qgrid{display:block}.receipt{margin-top:12px}.extras label{padding:14px 0;font-size:15px}.qchoices{gap:5px;margin:10px 0 18px}.qchoices button{font-size:14px;overflow-wrap:anywhere}.qchoices small{font-size:11px!important}.qitem{font-size:14px}.receipt img{width:33%}}
+@media(max-width:420px){.qchoices{display:flex;flex-direction:column}.qchoices button{display:flex;align-items:center;justify-content:space-between;padding:12px}.qchoices button small{margin:0!important;font-size:12px!important}.qline{font-size:16px}.extras label{gap:8px}.extras b{font-size:13px}.receipt{padding:22px}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true"><defs>
+<symbol id="star" viewBox="0 0 60 60"><path d="M30 0V60M0 30H60M8.8 8.8L51.2 51.2M51.2 8.8L8.8 51.2" stroke="currentColor" stroke-width="10"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="M3 6l9 7 9-7"/></symbol>
+<symbol id="hand" viewBox="0 0 24 24"><path d="M6 13V6a1.5 1.5 0 0 1 3 0v5-8a1.5 1.5 0 0 1 3 0v8-7a1.5 1.5 0 0 1 3 0v7-5a1.5 1.5 0 0 1 3 0v7q0 8-7 8-4 0-7-5l-2-4q0-3 3-1Z"/></symbol>
+</defs></svg>
+<header id="top"><a href="#top" class="brand" aria-label="Studio Szyld"><img src="assets/sign.svg" width="45" height="43" alt="">Studio Szyld</a>
+<nav><a href="#przyklady">Projekty</a><a href="#wycena">Kalkulator</a><a href="#oferta">Oferta</a><a href="#proces">Jak pracuję</a></nav>
+<a class="talk" href="#kontakt"><svg><use href="#mail"/></svg>Porozmawiajmy</a>
+<button id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+</header>
+<main>
+<section class="hero">
+<div class="type">
+<h1>Studio<br>Szyld<svg aria-hidden="true"><use href="#star"/></svg></h1>
+<p>Projektuję i tworzę strony internetowe dla firm. <br>Najpierw widzisz projekt. Potem decydujesz.</p>
+<button class="primary" data-brief>Chcę darmowy projekt</button>
+</div>
+<div class="art"><div id="sculpt" tabindex="0" role="group" aria-label="Rzeźba 3D. Przeciągnij lub użyj klawiszy w lewo i w prawo."><img src="assets/0.webp" alt="Chromowana forma z pomarańczowym pasem" fetchpriority="high"><canvas></canvas></div></div>
+<div class="lower"><a href="#przyklady"><span class="mouse"></span>Przewiń do projektów</a>
+<div class="controls"><div class="guide"><svg><use href="#hand"/></svg>Przeciągnij, aby obrócić</div>
+<div class="modes" role="group" aria-label="Zmień model 3D"><button aria-label="Węzeł" aria-pressed="true"><img src="assets/0.webp" alt=""></button><button aria-pressed="false" aria-label="Pierścień"><img src="assets/1.webp" alt=""></button><button aria-pressed="false" aria-label="Pętla"><img src="assets/2.webp" alt=""></button></div></div>
+</div>
+</section>
+<section id="przyklady" class="block">
+<div class="cap">Portfolio</div><h2>Wybrane projekty<span>.</span></h2>
+<div class="works">
+<a href="./velluto/" class="work"><div class="pic v"><strong>VELLUTO</strong></div><h3>Velluto</h3><div class="role">Restauracja · Spacer i interaktywna karta dań</div></a>
+<a href="./folio/" class="work"><div class="pic f"></div><h3>Folio</h3><div class="role">Finanse · Prezentacja aplikacji z modelem telefonu 3D</div></a>
+<a href="./szychta/" class="work"><div class="pic b"><strong>Szychta</strong></div><h3>Szychta</h3><div class="role">Salon fryzjerski · Strona z cennikiem usług</div></a>
+</div><p class="meta">Projekty koncepcyjne. Wybierz dowolny, żeby otworzyć działające demo.</p></section>
+<section id="wycena" class="block">
+<div class="cap">Kalkulator wyceny</div>
+<h2>Ile za stronę<span>?</span></h2>
+<div class="qgrid">
+<div class="opts">
+<div class="qline"><h3>Wybierz rodzaj strony</h3><button id="qreset">Od nowa</button></div>
+<div class="qchoices"><button aria-pressed="true">Wizytówka<small>1 strona · 699 zł</small></button><button aria-pressed="false">Strona firmowa<small>2–3 strony · 899 zł</small></button><button aria-pressed="false">Strona z 3D<small>Wycena indywidualna</small></button></div>
+<div class="qline"><div>Liczba stron<small>Łącznie ze stroną główną</small></div><div class="qcount"><button aria-label="Odejmij stronę">−</button><output id="qnum">1</output><button aria-label="Dodaj stronę">+</button></div></div>
+<small id="qhint"></small>
+<div class="extras">
+<label><input type="checkbox" value="150"><span>Porównanie zdjęć przed i po</span><b>+150 zł</b></label>
+<label><input type="checkbox" value="200"><span>Animacje przy przewijaniu</span><b>+200 zł</b></label>
+<label><input type="checkbox" value="300"><span>Druga wersja językowa<small>Teksty dostarcza klient</small></span><b>+300 zł</b></label>
+<label><input type="checkbox" value="69"><span>Opieka po publikacji</span><b>+69 zł/mies.</b></label>
+</div></div>
+<aside class="receipt"><img src="assets/1.webp" alt="" loading="lazy"><div class="cap">Orientacyjny koszt</div>
+<div aria-live="polite" aria-atomic="true"><div id="qprice"></div><div id="qmonthly"></div></div>
+<div id="qitems"></div>
+<p id="qnote"></p>
+<button id="qsend" class="primary">Zapytaj o projekt ↗︎</button>
+<small>Sprawdzisz treść przed wysłaniem.</small></aside></div>
+</section>
+<section class="block split" id="oferta"><div><div class="cap">Oferta</div><h2>Ile kosztuje <br>strona<span>?</span></h2></div>
+<div class="plans">
+<details open><summary>Wizytówka <b>od 699 zł</b></summary><p>Jedna strona z ofertą, cennikiem, godzinami otwarcia i dojazdem. Klient może od razu zadzwonić albo przejść do Twojego kalendarza rezerwacji.</p><button data-brief="Wizytówka">Zapytaj o wizytówkę</button></details>
+<details><summary>Strona firmowa <b>od 899 zł</b></summary><p>Indywidualny projekt, prezentacja usług, galeria realizacji i kontakt. Zakres animacji oraz integracji ustalamy przed wyceną.</p><button data-brief="Strona firmowa">Zapytaj o stronę</button></details>
+<details><summary>Strona z 3D <b>wycena indywidualna</b></summary><p>Interaktywna prezentacja produktu lub wnętrza. Ustalimy, co użytkownik ma zobaczyć, obrócić albo otworzyć podczas przewijania.</p><button data-brief="Strona z 3D">Opisz swój pomysł</button></details>
+<details><summary>Opieka nad stroną <b>69 zł / mies.</b></summary><p>Opcjonalne wsparcie po uruchomieniu strony. Aktualizuję ceny, zdjęcia i godziny otwarcia oraz pilnuję działania strony. Miesięczny okres wypowiedzenia.</p><button data-brief="Opieka nad stroną">Zapytaj o opiekę</button></details>
+<p class="meta">Domena i ewentualny płatny hosting są rozliczane osobno.</p>
+</div></section>
+<section class="block split process" id="proces"><div><div class="cap">Jak pracuję</div><h2>Najpierw <br>projekt<span>.</span></h2><img loading="lazy" src="assets/2.webp" alt=""></div>
+<div class="steps"><article><h3>Opowiadasz o firmie</h3><p>Napisz, co robisz i z czym przychodzi do Ciebie klient. Na początek wystarczy kilka zdań i link do obecnej strony lub profilu.</p></article>
+<article><h3>Oglądasz projekt bezpłatnie</h3><p>Przygotowuję pierwszą wersję i wysyłam link do podglądu. Możesz ją otworzyć na własnym telefonie i ocenić przed podjęciem decyzji.</p></article>
+<article><h3>Decydujesz o wdrożeniu</h3><p>Po akceptacji projektu i wyceny dopracowuję szczegóły, testuję stronę i pomagam podłączyć domenę. Jeśli rezygnujesz na etapie podglądu, nic nie płacisz.</p></article></div></section>
+</main>
+<footer id="kontakt"><div class="cap">Kontakt</div><h2>Co tworzymy<span>?</span></h2>
+<button class="primary" data-brief>Opisz swój projekt</button><a class="email" href="mailto:kontakt@studioszyld.eu">kontakt@studioszyld.eu</a>
+<div class="base"><span>© Studio Szyld</span><button id="privacy">Prywatność</button><a href="#top">Wróć na górę</a></div></footer>
+<dialog id="dialog"><button class="close" aria-label="Zamknij">×</button><form id="brief">
+<div class="cap">Kontakt</div><h3>Opowiedz o projekcie</h3>
+<label>Co Cię interesuje?<select id="service"><option>Chcę darmowy projekt</option><option>Wizytówka</option><option>Strona firmowa</option><option>Strona z 3D</option><option>Opieka nad stroną</option></select></label>
+<label>Twoja wiadomość<textarea id="message" rows="4" maxlength="900" placeholder="Czym zajmuje się Twoja firma? Co ma znaleźć się na stronie?" required></textarea></label>
+<button class="primary">Otwórz w poczcie</button><button type="button" class="copy">Kopiuj treść</button><p class="meta" role="status" id="status">Wyślij wiadomość ze swojej poczty na kontakt@studioszyld.eu.</p>
+</form><div id="notice" hidden><h3>Prywatność</h3><p>Formularz przygotowuje treść wiadomości na Twoim urządzeniu. Wysyłasz ją samodzielnie z poczty. Nie zapisuję szkiców na serwerze i nie używam pikseli reklamowych na tej stronie.</p><p>W sprawach dotyczących danych z korespondencji napisz na kontakt@studioszyld.eu.</p></div></dialog>
+<script>
+(()=>{
+const root=document.querySelector('#wycena'),find=s=>root.querySelector(s),types=[...root.querySelectorAll('.qchoices button')],opts=[...root.querySelectorAll('input')], [minus,plus]=root.querySelectorAll('.qcount button')
+let type=0,n=1,summary=''
+const money=x=>x.toLocaleString('pl-PL')+' zł'
+function update(){
+ const custom=type===2,base=type?899:699,extra=Math.max(n-3,0)*100
+ const items=[[types[type].firstChild.data+' ('+(custom?n:Math.min(n,3))+' str.)',custom?'indywidualnie':money(base)]]
+ if(extra&&!custom)items.push(['Dodatkowe strony × '+(n-3),money(extra)])
+ let total=base+extra
+ opts.slice(0,3).forEach(o=>{if(o.checked){total+=Number(o.value);items.push([o.nextElementSibling.firstChild.data,money(+o.value)])}})
+ const monthly=opts[3].checked?'+ 69 zł miesięcznie za opiekę':'Bez miesięcznej opieki'
+ types.forEach((b,i)=>b.setAttribute('aria-pressed',i===type))
+ minus.disabled=n===1;plus.disabled=n===12
+ find('#qnum').value=n
+ find('#qhint').textContent=custom?'Projekt 3D wymaga osobnej wyceny.':'2–3 strony za 899 zł. Każda kolejna +100 zł.'
+ const price=custom?'Ustalmy cenę':money(total)
+ find('#qprice').textContent=price
+ find('#qprice').style.fontSize=custom?'clamp(28px,3vw,60px)':''
+ find('#qmonthly').textContent=monthly
+ find('#qitems').innerHTML=items.map(([a,b])=>'<div class="qitem"><span>'+a+'</span><b>'+b+'</b></div>').join('')
+ find('#qnote').textContent=(custom?'Koszt modelu i interakcji zależy od materiałów oraz zakresu prac. ':'W cenie projekt na telefon i komputer, galeria, przyciski kontaktowe, podstawowe SEO i dwie rundy poprawek. ')+'Domena i hosting osobno. Ostateczną cenę ustalimy przed rozpoczęciem prac.'
+ summary='Dzień dobry, proszę o wycenę projektu.\n'+items.map(t=>t.join(' — ')).join('\n')+'\n'+(custom?'Wycena indywidualna':'Orientacyjnie '+price)+'\n'+monthly
+}
+types.forEach((b,i)=>b.onclick=()=>{type=i;n=i===1?3:1;update()})
+function change(d){n=Math.min(12,Math.max(1,n+d));if(type!==2)type=Number(n>1);update()}
+minus.onclick=()=>change(-1);plus.onclick=()=>change(1)
+opts.forEach(o=>o.onchange=update)
+find('#qreset').onclick=()=>{opts.forEach(o=>o.checked=false);types[0].click()}
+let previous=''
+find('#qsend').onclick=()=>{
+ const field=document.querySelector('#message')
+ let note=field.value
+ if(previous&&note.startsWith(previous))note=note.slice(previous.length).trim()
+ const next=summary+'\n\n'+note
+ if(next.length>field.maxLength){alert('Skróć poprzedni szkic wiadomości, aby zmieściła się wycena.');document.querySelector('[data-brief]').click();return}
+ previous=summary;field.value=next
+ document.querySelector('[data-brief="'+types[type].firstChild.data+'"]').click()
+}
+update()
+})()
+</script>
+</body></html>
